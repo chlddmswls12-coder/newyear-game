@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>붉은 양의 해맞이</title>
+<meta name="claude:search" content="붉은 양이 구름을 밟고 2027m까지 올라가는 모바일 세로 화면용 한 손 점프 게임. 엄지로 좌우로 드래그해 양을 움직이고, 복주머니를 먹으면 높이 날아오른다. 배경이 밤에서 새벽, 일출로 바뀌고 도착하면 새해 인사가 나온다. 두들 점프와 비슷한 새해 미니 게임.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="붉은 양 점프 게임"></canvas>
+
+  <div id="hud" class="screen" hidden>
+    <div id="hudHeight">0m</div>
+    <div class="small" id="hudBest"></div>
+  </div>
+
+  <div id="start" class="screen">
+    <h1>우리 <span class="sheep">양</span>이 <span class="moon">새해</span>를<br>볼 수 있을까?</h1>
+    <p>엄지로 좌우로 밀어<br>2027M까지 도달해보세요!</p>
+    <div class="spacer"></div>
+    <div id="ranking" hidden>
+      <div id="rankingNote" hidden>이 기기의 순위</div>
+      <ol id="rankingList"></ol>
+    </div>
+    <div class="small" id="startBest"></div>
+    <button id="startBtn" type="button">시작</button>
+  </div>
+
+  <div id="result" class="screen" hidden>
+    <div id="resultTitle"></div>
+    <div id="resultHeight"></div>
+    <div id="record" hidden>최고 기록!</div>
+    <div class="spacer"></div>
+    <div class="small" id="resultBest"></div>
+    <button id="mainBtn" type="button">메인으로</button>
+    <button id="retryBtn" type="button">다시하기</button>
+  </div>
+
+  <button id="soundBtn" type="button" aria-label="효과음">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="speaker" d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+      <path class="on" d="M15 9.2a4 4 0 0 1 0 5.6M17.5 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+    </svg>
+  </button>
+
+  <div id="nameModal" role="dialog" aria-modal="true" aria-labelledby="nameLabel" hidden>
+    <form id="nameForm" novalidate>
+      <label id="nameLabel" for="nameInput">닉네임을 입력해 주세요</label>
+      <input id="nameInput" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="최대 8글자">
+      <div id="nameError" role="alert"></div>
+      <div class="buttons">
+        <button id="nameCancel" type="button">취소</button>
+        <button id="nameOk" type="submit">게임 시작</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="pause" class="screen" hidden>잠시 멈췄어요<br>화면을 누르면 계속합니다</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>

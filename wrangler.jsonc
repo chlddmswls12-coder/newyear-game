@@ -1,0 +1,15 @@
+// Cloudflare 배포 설정
+{
+  "name": "red-sheep-2027",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // 공개할 파일은 .assetsignore에서 정함
+  "assets": { "directory": "./", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "red-sheep-scores", "database_id": "DEPLOY_TIME_ID" }
+  ],
+  // IP마다 1분에 기록 60번까지
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "2027", "simple": { "limit": 60, "period": 60 } }
+  ]
+}

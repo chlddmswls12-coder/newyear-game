@@ -1,0 +1,8 @@
+# 모두 막고 게임에 필요한 파일만 공개
+/*
+!/index.html
+!/style.css
+!/game.js
+!/asset
+/asset/*
+!/asset/web

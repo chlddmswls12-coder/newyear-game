@@ -1,0 +1,7 @@
+# 플레이어 기록과 로컬 파일은 올리지 않음
+scores.json
+scores.json.tmp
+node_modules/
+.wrangler/
+.dev.vars
+.env
